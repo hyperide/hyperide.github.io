@@ -319,13 +319,15 @@ class ProductReport(unittest.TestCase):
     def test_status_legend_covers_every_status_used(self):
         self.assertLessEqual({o["status"] for o in self.data["outcomes"]}, set(self.data["statusKinds"]))
 
-    def test_first_screen_tiles_name_corrected_product_behavior_not_counters(self):
+    def test_first_screen_tiles_match_the_verified_product_totals(self):
         tiles = self.data["tiles"]
         self.assertGreaterEqual(len(tiles), 3)
         for t in tiles:
             self.assertIn(f'<div class="value">{html.escape(t["value"])}</div><div class="label">{html.escape(t["label"])}</div>', self.no_script)
-            self.assertNotRegex(t["value"], r"\d|Rev|speedup|awaiting")
-            self.assertRegex(t["label"], r"\(#\d+")
+            self.assertRegex(t["value"], r"^\d+\+?$")
+            self.assertRegex(t["label"], r"fix|test|Tailwind")
+        summary = json.loads((ROOT / "reports/product-summary-evidence.json").read_text())["reports"][SLUG]
+        self.assertEqual([t["value"] for t in tiles], [str(summary["fixCount"]), str(summary["tests"]["minimumCases"]) + "+", str(summary["stylingSystems"]["count"])])
         self.assertNotIn("0 speedups", self.text)
 
     def test_canvas_contract_stack_is_labelled_not_merged_everywhere_it_is_named(self):

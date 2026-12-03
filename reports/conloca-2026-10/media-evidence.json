@@ -486,5 +486,6 @@
         "tool": "ffmpeg crop+scale (lanczos), libx264 crf 20, no audio"
       }
     }
-  ]
+  ],
+  "requestDisplay": "archive-only"
 }

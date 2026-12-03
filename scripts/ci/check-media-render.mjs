@@ -84,7 +84,7 @@ for (const engine of ENGINES) {
           'hyper-2026-10': ['#a2-no-style-surface-warning .shot img', '#a3-dead-prop-refusal .shot img', '#a3-dead-prop-refusal .owner-request', '#a4-css-miss-inline-floor .owner-request', '#a5-fill-color-class-sync .owner-request',
             '#c1-stale-context-cancellation .shot img', '#c2-verified-move .shot img', '#c2-verified-move .owner-request', '#c3-ai-fix-on-click-only .shot img', '#c5-edit-component-drag-undo .shot img',
             '#s1-operation-authority-in-style-editor .shot img', '#t-explorer-empty-state .shot img', '#t-new-component-dialog .shot img', '#t-split-first-click .owner-request', '#t3-layout-panel-pixel-size .owner-request'],
-          'conloca-2026-10': ['#editor .owner-request', '#editor video', '#editor .shot img', '#workspace .owner-request', '#landing video', '#approval .shot img'],
+          'conloca-2026-10': ['#editor video', '#editor .shot img', '#landing video', '#approval .shot img'],
           'state-lib-2026-10': ['#requests .owner-request', '#live-docs .shot img', '#figures .owner-request'],
         };
         for (const sel of VISIBLE[slug] ?? []) {
@@ -103,7 +103,8 @@ for (const engine of ENGINES) {
             return { id: el.id, labels, ru: ru?.innerText.replace(/\s+/g, ' ').trim(), en: en?.innerText.replace(/\s+/g, ' ').trim(), ruH: box(ru).height, enH: box(en).height, visible: el.getBoundingClientRect().height > 0 };
           }),
         );
-        const recs = media.originalRequests;
+        if (media.requestDisplay === 'archive-only' && slug !== 'conloca-2026-10') fail(tag, 'Only Conloca requests were removed by the owner');
+        const recs = media.requestDisplay === 'archive-only' ? [] : media.originalRequests;
         if (requests.length !== recs.length) fail(tag, `${requests.length} request blocks on the page, ${recs.length} in the record`);
         for (const r of requests) {
           const rec = recs.find((x) => x.id === r.id);

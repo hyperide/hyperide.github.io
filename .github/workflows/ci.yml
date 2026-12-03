@@ -34,6 +34,9 @@ jobs:
       - name: Verify the native-stage proof block and record
         run: python3 scripts/ci/check-native-stage-proof.py
 
+      - name: Verify clear product summaries and quote visibility
+        run: python3 scripts/ci/check-clear-summary.py
+
       - name: Install dependencies
         run: npm ci
 
@@ -47,7 +50,16 @@ jobs:
         run: npm run ci:validate-reports
 
       - name: Check October reports render without JavaScript and on phones
-        run: npm run ci:render-october
+        run: npm run ci:render-october -- --out .ci-report-preview
 
       - name: Check screenshots, original requests and recordings render and play
         run: npm run ci:render-media
+
+      - name: Retain report layout screenshots for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-layout-preview
+          path: .ci-report-preview/*.png
+          if-no-files-found: warn
+          retention-days: 3

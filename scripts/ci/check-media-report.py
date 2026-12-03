@@ -98,10 +98,25 @@ class MediaReport(unittest.TestCase):
                 self.assertNotIn(r["id"], seen)
                 seen.add(r["id"])
                 self.assertEqual(r["report"], key)
-                self.assertIn(f'id="{r["id"]}"', self.pages[key], r["id"])
+                if ev.get("requestDisplay") == "archive-only":
+                    self.assertEqual(key, "conloca")
+                    self.assertNotIn(f'id="{r["id"]}"', self.pages[key], r["id"])
+                else:
+                    self.assertIn(f'id="{r["id"]}"', self.pages[key], r["id"])
+
+    def _displayed_request_records(self):
+        for key, ev in self.ev.items():
+            if ev.get("requestDisplay") == "archive-only":
+                self.assertEqual(key, "conloca")
+                page = self.pages[key]
+                self.assertNotIn('class="owner-request"', page)
+                self.assertNotIn("Original request (RU)", page)
+                self.assertNotIn("English translation", page)
+            else:
+                yield key, ev
 
     def test_page_shows_labelled_russian_and_english_exactly_as_recorded(self):
-        for key, ev in self.ev.items():
+        for key, ev in self._displayed_request_records():
             page = self.pages[key]
             self.assertEqual(len(re.findall(r'class="owner-request"', page)), len(ev["originalRequests"]), key)
             for r in ev["originalRequests"]:
@@ -406,7 +421,7 @@ class MediaReport(unittest.TestCase):
     def test_everything_is_in_the_static_html_without_javascript(self):
         for key, page in self.pages.items():
             ev = self.ev[key]
-            self.assertEqual(len(re.findall(r'class="owner-request"', page)), len(ev["originalRequests"]))
+            self.assertEqual(len(re.findall(r'class="owner-request"', page)), 0 if ev.get("requestDisplay") == "archive-only" else len(ev["originalRequests"]))
             self.assertEqual(len(re.findall(r"<img\b", page)), len(ev["images"]))
             self.assertEqual(len(re.findall(r"<video\b", page)), len(ev["videos"]))
             self.assertNotIn("display:none", page.replace(" ", ""))
