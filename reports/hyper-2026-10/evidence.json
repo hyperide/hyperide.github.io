@@ -2990,20 +2990,16 @@
   ],
   "tiles": [
     {
-      "value": "Safe style edits",
-      "label": "A style edit on a component that cannot take the prop is refused and rolled back with a warning, and a color edit with no matching CSS rule lands as an inline style (#665, #730, #742)."
+      "value": "18",
+      "label": "Documented product fixes shipped: style editing, source navigation and preview behavior."
     },
     {
-      "value": "Second Fill pick",
-      "label": "A second Fill-color pick replaces the color instead of leaving a stale class (#731, #741)."
+      "value": "323+",
+      "label": "New automated test cases in the audited changes. Parameterized expansions and edits to existing test files are not counted."
     },
     {
-      "value": "Real size, real source",
-      "label": "The Layout panel shows the real pixel size, a click opens the real source file, and the Elements tree keeps the component name (#717, #732, #773)."
-    },
-    {
-      "value": "Preview and Explorer",
-      "label": "Projects whose entry is not main.* preview, implicit children render, and an empty Explorer shows an Open Folder state (#753, #760, #721)."
+      "value": "3",
+      "label": "Styling systems covered by the fixes: Tailwind, plain CSS and CSS Modules."
     }
   ]
 }

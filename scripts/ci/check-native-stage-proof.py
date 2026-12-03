@@ -83,7 +83,8 @@ class NativeStageProof(unittest.TestCase):
         self.assertEqual(sum(len(e["originalRequests"]) for e in ev.values()), 26)
         self.assertEqual(sum(len(e["videos"]) for e in ev.values()), 4)
         mine = ev["conloca-2026-10"]
-        self.assertEqual(len(re.findall(r'class="owner-request"', page)), len(mine["originalRequests"]))
+        self.assertEqual(mine.get("requestDisplay"), "archive-only")
+        self.assertEqual(len(re.findall(r'class="owner-request"', page)), 0)
         self.assertEqual(len(re.findall(r"<img\b", page)), len(mine["images"]))
         self.assertEqual(len(re.findall(r"<video\b", page)), len(mine["videos"]))
         self.assertNotIn("keeps no video or trace artifact", page)

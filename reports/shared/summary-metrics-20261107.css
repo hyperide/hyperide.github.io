@@ -1,0 +1,8 @@
+/* Product totals remain readable on desktop and narrow phones. */
+.summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.summary-card .value { font-variant-numeric: tabular-nums; line-height: 1.15; }
+.summary-method { margin-bottom: .5rem; }
+.summary-count-detail { margin-bottom: 1.5rem; }
+@media (max-width: 640px) {
+  .summary-grid { grid-template-columns: 1fr; }
+}
